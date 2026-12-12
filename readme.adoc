@@ -2,6 +2,7 @@
 
 This document is capturing discussions at the Server Platform TG.
 RISC-V Server Platform Specification v1.0 is ratified.
+The current development document is not ratified.
 The RISC-V Server Platform Test Specification is in development and may change.
 
 See also the Server Platform TG https://github.com/riscv-admin/server-platform/blob/main/charter.adoc[Charter].
@@ -56,3 +57,16 @@ in the PDF build fail with an error message like the following:
 = Building the documents
 
 The final specification form of PDF can be generated using the `make` command.
+
+Non-ratified document versions use `vX.Y.Z`, where `X.Y` is the last
+stable (ratified) version and `Z` is the development revision.
+The current development version is `v1.0.1`, based on ratified version `v1.0`.
+This does not indicate a ratified patch release.
+
+Generated PDF and HTML filenames include the version and a `YYYYMMDD` date
+stamp. The title page displays the same version and date, with the document
+marked as `Draft and Development` (milestone ID `draft-and-development`).
+For example, `make VERSION=v1.0.1 DATE=2026-12-15`
+produces `riscv-server-platform-v1.0.1-20261215.pdf` and
+`riscv-server-platform-ts-v1.0.1-20261215.pdf`, along with their HTML equivalents.
+`DATE` defaults to the build date.

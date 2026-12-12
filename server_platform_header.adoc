@@ -36,9 +36,11 @@ Server Platform Task Group
 
 // Preamble
 [WARNING]
-.This document is in the link:http://riscv.org/spec-state[Ratified state]
+.This document is in the link:http://riscv.org/spec-state[Development state]
 ====
-No changes are allowed. Any necessary or desired modifications must be addressed through a follow-on extension. Ratified extensions are never revised.
+Assume everything can change. This draft specification will change before
+being accepted as standard, so implementations made to this draft
+specification will likely not conform to the future standard.
 ====
 
 [preface]

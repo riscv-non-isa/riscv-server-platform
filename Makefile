@@ -13,18 +13,21 @@
 # the Doc Template for RISC-V Extensions.
 
 DATE ?= $(shell date +%Y-%m-%d)
-VERSION ?= v1.0
-REVMARK ?= 'Ratified'
+# Development versions use vX.Y.Z, where X.Y is the last ratified version
+# and Z is the development revision.
+VERSION ?= v1.0.1
+REVMARK ?= 'Draft and Development'
+DOCUMENT_TAG := $(VERSION)-$(subst -,,$(DATE))
 DOCKER_RUN := docker run --rm -v ${PWD}:/build -w /build \
 ghcr.io/riscv/riscv-docs-base-container-image:latest
 
 HEADER_SOURCE := server_platform_header.adoc
-PDF_RESULT := riscv-server-platform.pdf
-HTML_RESULT := riscv-server-platform.html
+PDF_RESULT := riscv-server-platform-$(DOCUMENT_TAG).pdf
+HTML_RESULT := riscv-server-platform-$(DOCUMENT_TAG).html
 
 TS_HEADER_SOURCE := server_platform_ts_header.adoc
-TS_PDF_RESULT := riscv-server-platform-ts.pdf
-TS_HTML_RESULT := riscv-server-platform-ts.html
+TS_PDF_RESULT := riscv-server-platform-ts-$(DOCUMENT_TAG).pdf
+TS_HTML_RESULT := riscv-server-platform-ts-$(DOCUMENT_TAG).html
 
 ASCIIDOCTOR_PDF := asciidoctor-pdf
 ASCIIDOCTOR := asciidoctor
