@@ -46,7 +46,7 @@ in this section apply solely to harts in the application processors of the SoC.
      specification._
 
 | `RVA_050`  | The RISC-V application processor harts within a supervisor execution
-               environment (SEE) must all support the same ISA and non-ISA extensions
+               environment (SEE) MUST all support the same ISA and non-ISA extensions
                and the same implementation-dependent choices with those extensions,
                except when such differences do not interfere with architectural state
                migration and subsequent execution of threads between harts.
@@ -121,10 +121,10 @@ _Prohibited divergences (non-exhaustive):_
              * Supported mhselect and sselect values MUST be identical for all triggers.
 
              * When trigger filtering using hcontext is supported, hcontext MUST
-               be at least 14 bits wide, and the filter must support matching all
+               be at least 14 bits wide, and the filter MUST support matching all
                values that can be held in hcontext.
              * When trigger filtering using scontext is supported, scontext MUST
-               be at least 32 bits wide, and the filter must support matching all
+               be at least 32 bits wide, and the filter MUST support matching all
                values that can be held in scontext.
 
 2+| _The motivation for including at least four instruction address and four
@@ -160,7 +160,7 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
 |===
 | ID#       ^| Rule
 | `HPER_010`   | For remote-access and system engineering purposes in early boot software, either a
-                 fully 16550-compatible cite:[NS16550] or a fully pl011-compatible cite:[pl011] UART
+                 fully 16550-compatible cite:[NS16550] or a fully PL011-compatible cite:[pl011] UART
                  MUST be implemented.
 2+| _This is a stronger requirement than the Server SoC `MNG_030` rule
     cite:[ServerSoC].  The intention here is to simplify early boot software
@@ -175,8 +175,8 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
               * Flow control.
               * 115200 baud operation.
 
-| `HPER_030`   | If a USB controller is implemented, it MUST comply with XHCI 1.2 or later cite:[XHCI].
-| `HPER_040`  a| Implemented XHCI controllers MUST support:
+| `HPER_030`   | If a USB controller is implemented, it MUST comply with xHCI 1.2 or later cite:[XHCI].
+| `HPER_040`  a| Implemented xHCI controllers MUST support:
 
               * 64-bit addressing (AC64 = '1').
               * A 4K PAGESIZE.
@@ -206,24 +206,24 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
 [%header, cols="5,25"]
 |===
 | ID#      ^| Rule
-| `FIRM_010`  | RISC-V SoCs MUST comply with the BRS-I recipe described in the Boot and Runtime Service v1.0 specification cite:[BRS].
+| `FIRM_010`  | RISC-V SoCs MUST comply with the BRS-I recipe described in the Boot and Runtime Services v1.0 specification cite:[BRS].
 | `FIRM_020`  | The firmware MUST implement the SBI v3.0 Debug Triggers (DBTR) extension cite:[SBI].
 2+| _Supervisor software needs DBTR in order to utilize Sdtrig, which is mandated by rule `RVA_020`._
 | `FIRM_030`  | If the software running on the application processor supports RAS functionality for RISC-V components, the firmware MUST implement the SBI v3.0 Supervisor Software Events (SSE) extension cite:[SBI].
 | `FIRM_040`  | The firmware MUST include configuration infrastructure, supporting relevant HII protocols (cite:[UEFI_platform_specific] number 2).
 | `FIRM_050`  | The firmware SHOULD include the ability to boot from disk (block) device, supporting relevant protocols (cite:[UEFI_platform_specific] number 5).
 | `FIRM_060`  | The firmware SHOULD include the ability to perform a TFTP-based boot from a network device (cite:[UEFI_platform_specific] number 6).
-| `FIRM_080`  | The firmware SHOULD support UEFI general purpose network applications, including IPv4, IPv6, DNS, TLS, IPSec and VLAN features, supporting relevant protocols (cite:[UEFI_platform_specific] number 7).
+| `FIRM_080`  | The firmware SHOULD support UEFI general purpose network applications, including IPv4, IPv6, DNS, TLS, IPsec and VLAN features, supporting relevant protocols (cite:[UEFI_platform_specific] number 7).
 | `FIRM_090`  | The firmware SHOULD support RISC-V option ROMs, compiled for the RVA20 profile or a later profile (cite:[BRS] BRS-I Recipe), from devices not permanently attached to the platform (cite:[UEFI_platform_specific] number 19).
 | `FIRM_100` | The firmware SHOULD support 64-bit Intel architecture (aka x64, aka AMD64) UEFI option ROM drivers for additional compatibility with the third-party IHV ecosystem.
 2+| _Since expansion cards for GPUs, High Speed NICs, etc. move faster than most platform vendors can integrate drivers into their platform firmware package
     (as well as those drivers making said firmware images extremely large), supporting UEFI Option ROM Drivers in x86_64 via emulation enables more hardware
-    without having to wait for the platform vendor to port a drvier and ship it natively into their firmware. This is how Aarch64 systems solve the problem 
+    without having to wait for the platform vendor to port a driver and ship it natively into their firmware. This is how Aarch64 systems solve the problem
     of no native drivers for the similar devices. The use of EFI Byte Code (EBC) is typically not used by hardware vendors because the compilers have not been
     available for some time and no open source compilers exist. Most add-in boards only ship x86_64 COFF EFI Drivers which are supported by 
     https://github.com/tianocore/edk2-non-osi/tree/master/Emulator/X86EmulatorDxe if it's included in the EDK2 build._
 | `FIRM_105` | If the firmware supports option ROMs, then it MUST support the ability to authenticate them (cite:[UEFI_platform_specific] number 19).
-| `FIRM_110` | The firmware SHOULD support the ability to perform a HTTP-based boot from a network device, including support for HTTPS and DNS, supporting relevant HII protocols (cite:[UEFI_platform_specific] number 22).
+| `FIRM_110` | The firmware SHOULD support HTTP boot from a network device, including HTTPS and DNS, using the protocols specified in cite:[UEFI_platform_specific] number 22.
 | `FIRM_120` | The firmware MUST support software that runs from EFI firmware to install Load Option Variables (+Boot####, or Driver####, or SysPrep####+) consistent with cite:[UEFI_platform_specific] number 27.
 | `FIRM_130` | The firmware MUST support software that runs from EFI firmware to register for notifications when a call to ResetSystem is called, consistent with cite:[UEFI_platform_specific] number 32.
 | `FIRM_140` | IOMMU MUST be described using the RIMT ACPI table cite:[RIMT].
@@ -306,7 +306,7 @@ _The minimum security lifecycle should include the following states:_
 
 | `SEC_040`  | The firmware MUST implement UEFI Secure Boot and Driver Signing (cite:[UEFI] Section 32, "Secure Boot and Driver Signing").
 2+| _This includes the ability to authenticate UEFI boot images using UEFI image
-     validation (cite:[UEFI] Section 32.6, "UEFI Image Validation") across all
+     validation (cite:[UEFI] Section 32.5, "UEFI Image Validation") across all
      supported boot methods, including disk (block) and network boot._
 | `SEC_050`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to disable Secure Boot enforcement, thus allowing unsigned code to be executed.
 | `SEC_060`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to fully manage the contents of the PK, KEK, db and dbx Secure Boot key stores. This includes the ability to delete all factory-provided keys, enroll their own custom keys, and reset the key stores to their factory state.
@@ -322,16 +322,16 @@ _The minimum security lifecycle should include the following states:_
     Secure Boot configuration can be useful in the context of highly regulated
     industries or government bodies._
 | `SEC_070`  | The platform and firmware MUST back the UEFI Authenticated Variables implementation with
-             a mechanism that cannot be accessed or tampered by an unauthorized
+             a mechanism that cannot be accessed or tampered with by an unauthorized
              software or hardware agent.
 | `SEC_080`  | The firmware MUST implement in-band firmware updates as per cite:[BRS].
 | `SEC_090`  | Firmware update payloads MUST be digitally signed.
-| `SEC_100`  | Firmware update signatures MUST be validated before being applied.
+| `SEC_100`  | Before applying a firmware update, the platform MUST validate the digital signatures on the update payload.
 2+| _Cryptographic algorithms and key sizes used for firmware update signing and
     verification should comply with the security and regulatory requirements of the
     geographies or markets in which the platform operates. Examples of relevant
     standards include the U.S. National Institute of Standards and Technology
     (NIST) cryptographic guidelines and the Commercial National Security Algorithm
     (CNSA) Suite._
-| `SEC_110`  | It MUST NOT be possible to bypass secure boot, authentication or digital signature failures, except as specified in SEC_050 and SEC_060.
+| `SEC_110`  | It MUST NOT be possible to bypass Secure Boot, authentication or digital signature failures, except as specified in SEC_050 and SEC_060.
 |===

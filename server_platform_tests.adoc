@@ -24,7 +24,7 @@
                       the CSR to determine the width of the CSR fields and the
                       legal encodings on each application processor hart. The
                       CSR field widths and legal encodings supported by each
-                      hart must match that of hart 0.
+                      hart MUST match that of hart 0.
 | `ME_RVA_040_010`  | See `ME_RVA_030_010`.
 | `ME_RVA_050_010` a| No test.
 | `MF_RVA_060_010` a| Install 4 instruction address match triggers using the debug
@@ -76,7 +76,7 @@
 [%header, cols="8,25"]
 |===
 | ID#            ^| Algorithm
-| `ME_HSOC_010_010` | The Server SoC tests must pass cite:[ServerSoCTest].
+| `ME_HSOC_010_010` | The Server SoC tests MUST pass cite:[ServerSoCTest].
 | `ME_HSOC_020_010` | _FIXME_.
 |===
 
@@ -107,7 +107,7 @@
 [%header, cols="8,25"]
 |===
 | ID#            ^| Algorithm
-| `ME_FIRM_010_010` | The BRS-I tests must pass cite:[BRSTest].
+| `ME_FIRM_010_010` | The BRS-I tests MUST pass cite:[BRSTest].
 | `ME_FIRM_020_010` | _FIXME_.
 | `ME_FIRM_030_010` | _FIXME_.
 | `ME_FIRM_040_010` | _FIXME_.
