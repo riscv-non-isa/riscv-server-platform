@@ -298,11 +298,11 @@ _A security lifecycle can include the following states:_
      **Attestation** is the process of vouching for the accuracy of information
      (cite:[TCGGL]). Platform attestation enables a relying party to determine the
      trustworthiness of the platform before submitting sensitive assets to it.
-     See (cite:[SPDM]) for an example of the protocols used for attestation.
+     See (cite:[SPDM]) for an example of the protocols used for attestation._
 
-     The attestation must be signed by the hardware RoT using a hardware-provisioned
-     secure identity or a cryptographic key derived in a verifiable manner from that
-     identity._
+| `SEC_031`  | If the hardware RoT supports platform attestation, it MUST sign
+               the attestation evidence using a secure identity provisioned
+               directly in hardware or derived from hardware-provisioned assets.
 
 | `SEC_040`  | The firmware MUST implement UEFI Secure Boot and Driver Signing (cite:[UEFI] Section 32, "Secure Boot and Driver Signing").
 2+| _This includes the ability to authenticate UEFI boot images using UEFI image
