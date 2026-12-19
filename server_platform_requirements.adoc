@@ -121,10 +121,10 @@ _Prohibited divergences (non-exhaustive):_
              * Supported mhselect and sselect values MUST be identical for all triggers.
 
              * When trigger filtering using hcontext is supported, hcontext MUST
-               be at least 14 bits wide, and the filter must support matching all
+               be at least 14 bits wide, and the filter MUST support matching all
                values that can be held in hcontext.
              * When trigger filtering using scontext is supported, scontext MUST
-               be at least 32 bits wide, and the filter must support matching all
+               be at least 32 bits wide, and the filter MUST support matching all
                values that can be held in scontext.
 
 2+| _The motivation for including at least four instruction address and four
