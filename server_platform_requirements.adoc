@@ -253,10 +253,10 @@ Security rules straddle hardware and firmware.
      security-specific functions, such as measurement, storage, reporting,
      verification, update, security lifecycle management, and key derivation.
 
-     An RoT is typically a combination of a minimal amount of hardware and
-     firmware that must be implicitly trusted by all system components to
-     always behave as expected, since its misbehavior cannot be detected under
-     normal operation.
+     An RoT typically consists of a minimal amount of hardware and firmware.
+     During normal operation, system components cannot detect misbehavior by
+     the RoT. All system components therefore implicitly trust the RoT to
+     always behave as expected.
 
      A hardware RoT moves critical functions and assets off the application
      processor hart to a dedicated and isolated trusted subsystem, which
