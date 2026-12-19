@@ -55,7 +55,8 @@ in this section apply solely to harts in the application processors of the SoC.
      endianness, privilege levels, supported extensions and their versions,
      and architecturally defined CSRs and their fields._
 
-_Permitted divergences (non-exhaustive):_
+_Examples of differences between harts that do not interfere with
+architectural state migration or subsequent thread execution:_
 
      * _Behaviors the ISA marks as RESERVED or UNSPECIFIED (e.g.,
        outcomes explicitly left undefined, reserved encodings, or
@@ -70,7 +71,8 @@ _Permitted divergences (non-exhaustive):_
       cache sizes/associativity/latency, pipeline depth, frequency,
       power states)._
 
-_Prohibited divergences (non-exhaustive):_
+_Examples of differences between harts that interfere with
+architectural state migration or subsequent thread execution:_
 
     * _Differences in XLEN, VLEN, cache block sizes, endianness, mandatory
       privilege features, or any extension that is reported as present within
@@ -142,8 +144,9 @@ _Prohibited divergences (non-exhaustive):_
 | `HSOC_020`  | All SoC peripherals that are intended by the platform design to
 be assignable to a virtual machine or exposed to a user-space device driver MUST be
 PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[ServerSoC], Section 2.4).
-2+a| _This rule does not apply to components not intended by the
-     platform for virtual machine or user-space assignment such as:_
+2+a| _A platform design can include components intended neither for assignment
+     to a virtual machine nor for exposure to a user-space device driver.
+     Examples include:_
 
      * _Interrupt controllers (e.g., APLIC)._
      * _IOMMUs._
@@ -162,13 +165,20 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
 | `HPER_010`   | For remote-access and system engineering purposes in early boot software, either a
                  fully 16550-compatible cite:[NS16550] or a fully pl011-compatible cite:[pl011] UART
                  MUST be implemented.
-2+| _This is a stronger requirement than the Server SoC `MNG_030` rule
-    cite:[ServerSoC].  The intention here is to simplify early boot software
-    support requirements.  This UART is not intended to be directly assignable
-    to virtual machines, and thus there is no requirement for this UART to
-    appear as a PCI device.  This specification does not provide guidance around
-    how the UART is physically exposed, i.e. via RS232 signalling, USB, a BMC or
-    other mechanism._
+2+| _The only UART rule in the Server SoC specification cite:[ServerSoC],
+    `MNG_030`, recommends support for a UART connection to the BMC for a
+    host debug console. `HPER_010` strengthens the UART availability
+    requirement and specifies the programming interfaces to simplify
+    early boot software support._
+
+    _For example, a platform design can reserve a SoC UART for early boot
+    software. In this case, the UART is intended neither for assignment
+    to a virtual machine nor for exposure to a user-space device driver
+    and falls outside the scope of `HSOC_020`._
+
+    _This specification leaves the choice of how to expose the UART to
+    the platform designer. Examples include RS-232, USB, and a connection
+    through the BMC._
 | `HPER_020`  a| The implemented UART MUST support:
 
               * Interrupt-driven operation using a wired interrupt.
@@ -228,7 +238,9 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
 | `FIRM_130` | The firmware MUST support software that runs from EFI firmware to register for notifications when a call to ResetSystem is called, consistent with cite:[UEFI_platform_specific] number 32.
 | `FIRM_140` | IOMMU MUST be described using the RIMT ACPI table cite:[RIMT].
 | `FIRM_150` | If the firmware allows forward-edge control-flow integrity (FCFI) to be enabled for the supervisor execution environment, the runtime services MUST be compiled to support FCFI.
-2+| _The supervisor execution environment SHOULD enable FCFI through the SBI FWFT LANDING_PAD interface._
+2+| _Compiling UEFI runtime services with FCFI support lets the operating system keep FCFI enabled when it calls these services._
+| `FIRM_151` | If the firmware permits FCFI in supervisor mode, it SHOULD allow supervisor-mode software to enable FCFI through the `LANDING_PAD` feature of the SBI v3.0 Firmware Features (FWFT) extension cite:[SBI].
+2+| _The firmware provides the SBI interface. Supervisor-mode software calls `sbi_fwft_set()` to enable landing pads on the calling hart._
 | `FIRM_160` | The support for forward-edge control-flow integrity in runtime services MUST be signaled by the EFI_MEMORY_ATTRIBUTES_FLAGS_RT_FORWARD_CONTROL_FLOW_GUARD flag (cite:[UEFI] Section 4.6.3 EFI_MEMORY_ATTRIBUTES_TABLE).
 | `FIRM_170` | If the runtime services support forward-edge control-flow integrity, the instruction at the entry address of any runtime service MUST be a 4-byte aligned, unlabeled landing pad (`lpad 0`).
 |===
@@ -249,10 +261,10 @@ Security rules straddle hardware and firmware.
      security-specific functions, such as measurement, storage, reporting,
      verification, update, security lifecycle management, and key derivation.
 
-     An RoT is typically a combination of a minimal amount of hardware and
-     firmware that must be implicitly trusted by all system components to
-     always behave as expected, since its misbehavior cannot be detected under
-     normal operation.
+     An RoT typically consists of a minimal amount of hardware and firmware.
+     During normal operation, system components cannot detect misbehavior by
+     the RoT. All system components therefore implicitly trust the RoT to
+     always behave as expected.
 
      A hardware RoT moves critical functions and assets off the application
      processor hart to a dedicated and isolated trusted subsystem, which
@@ -266,7 +278,7 @@ Security rules straddle hardware and firmware.
      its lifetime and indicates the lifecycle state of hardware-provisioned
      assets._
 
-_The minimum security lifecycle should include the following states:_
+_A security lifecycle can include the following states:_
 
      * _Manufacture – The system may not yet be locked down and contains no
        hardware-provisioned assets._
@@ -274,8 +286,8 @@ _The minimum security lifecycle should include the following states:_
      * _Security Provisioning – The process of provisioning hardware-provisioned
        assets._
 
-     * _Secured – Hardware-provisioned assets are locked (immutable); only
-       authorized software may be executed, and revealing debug capabilities
+     * _Secured – Hardware-provisioned assets are locked (immutable). The
+       system executes only authorized software. Revealing debug capabilities
        are disabled._
 
      * _Recoverable Debug – Part of the system is in a revealing debug state.
@@ -298,16 +310,17 @@ _The minimum security lifecycle should include the following states:_
      **Attestation** is the process of vouching for the accuracy of information
      (cite:[TCGGL]). Platform attestation enables a relying party to determine the
      trustworthiness of the platform before submitting sensitive assets to it.
-     See (cite:[SPDM]) for an example of the protocols used for attestation.
+     See (cite:[SPDM]) for an example of the protocols used for attestation._
 
-     The attestation must be signed by the hardware RoT using a hardware-provisioned
-     secure identity or a cryptographic key derived in a verifiable manner from that
-     identity._
+| `SEC_031`  | If the hardware RoT supports platform attestation, it MUST sign
+               the attestation evidence using a secure identity provisioned
+               directly in hardware or derived from hardware-provisioned assets.
 
 | `SEC_040`  | The firmware MUST implement UEFI Secure Boot and Driver Signing (cite:[UEFI] Section 32, "Secure Boot and Driver Signing").
-2+| _This includes the ability to authenticate UEFI boot images using UEFI image
-     validation (cite:[UEFI] Section 32.6, "UEFI Image Validation") across all
-     supported boot methods, including disk (block) and network boot._
+2+| _UEFI image validation (cite:[UEFI] Section 32.5, "UEFI Image Validation")
+     is independent of the boot method. For example, the firmware uses the
+     same validation mechanism for UEFI boot images loaded from a disk or
+     received over a network._
 | `SEC_050`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to disable Secure Boot enforcement, thus allowing unsigned code to be executed.
 | `SEC_060`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to fully manage the contents of the PK, KEK, db and dbx Secure Boot key stores. This includes the ability to delete all factory-provided keys, enroll their own custom keys, and reset the key stores to their factory state.
 2+| _The term "locked down" refers to the (optional) ability to prevent the
@@ -327,11 +340,10 @@ _The minimum security lifecycle should include the following states:_
 | `SEC_080`  | The firmware MUST implement in-band firmware updates as per cite:[BRS].
 | `SEC_090`  | Firmware update payloads MUST be digitally signed.
 | `SEC_100`  | Firmware update signatures MUST be validated before being applied.
-2+| _Cryptographic algorithms and key sizes used for firmware update signing and
-    verification should comply with the security and regulatory requirements of the
-    geographies or markets in which the platform operates. Examples of relevant
-    standards include the U.S. National Institute of Standards and Technology
-    (NIST) cryptographic guidelines and the Commercial National Security Algorithm
-    (CNSA) Suite._
+2+| _Security and regulatory requirements for cryptographic algorithms and key
+    sizes used to sign and verify firmware updates vary by jurisdiction and
+    market. Examples of relevant standards include the U.S. National Institute
+    of Standards and Technology (NIST) cryptographic guidelines and the
+    Commercial National Security Algorithm (CNSA) Suite._
 | `SEC_110`  | It MUST NOT be possible to bypass secure boot, authentication or digital signature failures, except as specified in SEC_050 and SEC_060.
 |===
