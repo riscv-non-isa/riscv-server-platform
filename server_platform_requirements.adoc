@@ -266,7 +266,7 @@ Security rules straddle hardware and firmware.
      its lifetime and indicates the lifecycle state of hardware-provisioned
      assets._
 
-_The minimum security lifecycle should include the following states:_
+_A security lifecycle can include the following states:_
 
      * _Manufacture – The system may not yet be locked down and contains no
        hardware-provisioned assets._
@@ -274,8 +274,8 @@ _The minimum security lifecycle should include the following states:_
      * _Security Provisioning – The process of provisioning hardware-provisioned
        assets._
 
-     * _Secured – Hardware-provisioned assets are locked (immutable); only
-       authorized software may be executed, and revealing debug capabilities
+     * _Secured – Hardware-provisioned assets are locked (immutable). The
+       system executes only authorized software. Revealing debug capabilities
        are disabled._
 
      * _Recoverable Debug – Part of the system is in a revealing debug state.
