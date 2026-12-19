@@ -165,13 +165,20 @@ PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[Ser
 | `HPER_010`   | For remote-access and system engineering purposes in early boot software, either a
                  fully 16550-compatible cite:[NS16550] or a fully pl011-compatible cite:[pl011] UART
                  MUST be implemented.
-2+| _This is a stronger requirement than the Server SoC `MNG_030` rule
-    cite:[ServerSoC].  The intention here is to simplify early boot software
-    support requirements.  This UART is not intended to be directly assignable
-    to virtual machines, and thus there is no requirement for this UART to
-    appear as a PCI device.  This specification does not provide guidance around
-    how the UART is physically exposed, i.e. via RS232 signalling, USB, a BMC or
-    other mechanism._
+2+| _The only UART rule in the Server SoC specification cite:[ServerSoC],
+    `MNG_030`, recommends support for a UART connection to the BMC for a
+    host debug console. `HPER_010` strengthens the UART availability
+    requirement and specifies the programming interfaces to simplify
+    early boot software support._
+
+    _For example, a platform design can reserve a SoC UART for early boot
+    software. In this case, the UART is intended neither for assignment
+    to a virtual machine nor for exposure to a user-space device driver
+    and falls outside the scope of `HSOC_020`._
+
+    _This specification leaves the choice of how to expose the UART to
+    the platform designer. Examples include RS-232, USB, and a connection
+    through the BMC._
 | `HPER_020`  a| The implemented UART MUST support:
 
               * Interrupt-driven operation using a wired interrupt.
