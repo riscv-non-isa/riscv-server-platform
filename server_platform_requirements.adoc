@@ -322,7 +322,7 @@ _The minimum security lifecycle should include the following states:_
     Secure Boot configuration can be useful in the context of highly regulated
     industries or government bodies._
 | `SEC_070`  | The platform and firmware MUST back the UEFI Authenticated Variables implementation with
-             a mechanism that cannot be accessed or tampered by an unauthorized
+             a mechanism that cannot be accessed or tampered with by an unauthorized
              software or hardware agent.
 | `SEC_080`  | The firmware MUST implement in-band firmware updates as per cite:[BRS].
 | `SEC_090`  | Firmware update payloads MUST be digitally signed.
