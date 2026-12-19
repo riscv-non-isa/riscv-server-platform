@@ -46,7 +46,7 @@ in this section apply solely to harts in the application processors of the SoC.
      specification._
 
 | `RVA_050`  | The RISC-V application processor harts within a supervisor execution
-               environment (SEE) must all support the same ISA and non-ISA extensions
+               environment (SEE) MUST all support the same ISA and non-ISA extensions
                and the same implementation-dependent choices with those extensions,
                except when such differences do not interfere with architectural state
                migration and subsequent execution of threads between harts.
