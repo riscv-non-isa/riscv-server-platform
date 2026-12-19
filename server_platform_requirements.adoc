@@ -144,8 +144,9 @@ architectural state migration or subsequent thread execution:_
 | `HSOC_020`  | All SoC peripherals that are intended by the platform design to
 be assignable to a virtual machine or exposed to a user-space device driver MUST be
 PCIe devices or comply with the rules for SoC-integrated PCIe devices (cite:[ServerSoC], Section 2.4).
-2+a| _This rule does not apply to components not intended by the
-     platform for virtual machine or user-space assignment such as:_
+2+a| _A platform design can include components intended neither for assignment
+     to a virtual machine nor for exposure to a user-space device driver.
+     Examples include:_
 
      * _Interrupt controllers (e.g., APLIC)._
      * _IOMMUs._
