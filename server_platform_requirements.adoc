@@ -309,9 +309,10 @@ _A security lifecycle can include the following states:_
                directly in hardware or derived from hardware-provisioned assets.
 
 | `SEC_040`  | The firmware MUST implement UEFI Secure Boot and Driver Signing (cite:[UEFI] Section 32, "Secure Boot and Driver Signing").
-2+| _This includes the ability to authenticate UEFI boot images using UEFI image
-     validation (cite:[UEFI] Section 32.6, "UEFI Image Validation") across all
-     supported boot methods, including disk (block) and network boot._
+2+| _UEFI image validation (cite:[UEFI] Section 32.5, "UEFI Image Validation")
+     is independent of the boot method. For example, the firmware uses the
+     same validation mechanism for UEFI boot images loaded from a disk or
+     received over a network._
 | `SEC_050`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to disable Secure Boot enforcement, thus allowing unsigned code to be executed.
 | `SEC_060`  | For systems that are not intended to be locked down, or that are intended to be locked down but have not been locked down yet, it MUST be possible for a physically present and/or strongly authenticated out-of-band management user to fully manage the contents of the PK, KEK, db and dbx Secure Boot key stores. This includes the ability to delete all factory-provided keys, enroll their own custom keys, and reset the key stores to their factory state.
 2+| _The term "locked down" refers to the (optional) ability to prevent the
