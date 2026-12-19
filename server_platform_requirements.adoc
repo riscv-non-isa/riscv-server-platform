@@ -55,7 +55,8 @@ in this section apply solely to harts in the application processors of the SoC.
      endianness, privilege levels, supported extensions and their versions,
      and architecturally defined CSRs and their fields._
 
-_Permitted divergences (non-exhaustive):_
+_Examples of differences between harts that do not interfere with
+architectural state migration or subsequent thread execution:_
 
      * _Behaviors the ISA marks as RESERVED or UNSPECIFIED (e.g.,
        outcomes explicitly left undefined, reserved encodings, or
@@ -70,7 +71,8 @@ _Permitted divergences (non-exhaustive):_
       cache sizes/associativity/latency, pipeline depth, frequency,
       power states)._
 
-_Prohibited divergences (non-exhaustive):_
+_Examples of differences between harts that interfere with
+architectural state migration or subsequent thread execution:_
 
     * _Differences in XLEN, VLEN, cache block sizes, endianness, mandatory
       privilege features, or any extension that is reported as present within
